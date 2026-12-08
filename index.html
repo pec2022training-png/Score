@@ -1,0 +1,1374 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="referrer" content="no-referrer"><title>課堂小組計分器 v1.0.1</title>
+<style>
+:root{--bg:#f3f6fb;--ink:#10263b;--muted:#52647b;--border:#dce5ef;--primary:#1769aa;--radius:22px;--shadow:0 8px 30px #21395110;font-family:system-ui,-apple-system,"Segoe UI","Noto Sans TC","Microsoft JhengHei",sans-serif;color:var(--ink);background:var(--bg)}*{box-sizing:border-box}body{margin:0;min-height:100dvh}button,input{font:inherit}button{cursor:pointer;border:0;border-radius:13px;font-weight:750;padding:12px 16px;background:#e8eff7;color:var(--ink);transition:background .15s,transform .1s;touch-action:manipulation}button:active:not(:disabled){transform:scale(.98)}button:disabled{opacity:.45;cursor:not-allowed}input{min-width:0;width:100%;padding:13px 14px;border:1px solid var(--border);border-radius:12px;background:#fff;color:var(--ink)}input:focus{outline:2px solid #83b8e5;outline-offset:1px}a{color:var(--primary)}.primary{background:var(--primary);color:white}.soft{background:#edf3fa}.danger{color:#a62b2b;background:#feeeee}.outline{border:1px solid var(--border);background:white}.sub{color:var(--muted);font-size:.91rem;line-height:1.6}.eyebrow{font-size:.76rem;letter-spacing:.13em;color:var(--muted);font-weight:800;text-transform:uppercase}.hidden,[hidden]{display:none!important}.wrap{max-width:1200px;margin:auto;padding:25px 20px 40px}.top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:23px}.brand{font-weight:900;font-size:1.06rem;display:flex;align-items:center;gap:10px}.brandmark{background:#1769aa;color:#fff;width:36px;height:36px;border-radius:11px;display:grid;place-items:center;font-size:1.2rem}.status{display:flex;align-items:center;gap:6px;font-weight:750;font-size:.79rem;white-space:nowrap;background:#fff;padding:7px 10px;border:1px solid var(--border);border-radius:999px}.dot{height:8px;width:8px;border-radius:50%;background:#b5bbc4;flex:none}.status.online .dot{background:#19a568}.status.offline .dot{background:#dc9231}.hero{display:flex;justify-content:space-between;gap:14px;align-items:flex-end;margin-bottom:20px}h1,h2,h3,p{margin:0}h1{font-size:clamp(1.6rem,3.5vw,2.5rem);letter-spacing:-.035em;line-height:1.2;overflow-wrap:anywhere}h2{font-size:1.15rem}h3{font-size:1rem}.hero .sub{margin-top:7px}.controls{display:flex;flex-wrap:wrap;gap:8px}.panel{background:white;border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px}.setup{max-width:650px;margin:45px auto}.setup h1{margin:8px 0 12px}.setup label{display:block;font-weight:750;margin:18px 0 8px}.setup button{margin-top:12px}.rooms{margin-top:25px;display:grid;gap:9px}.roomitem{display:flex;justify-content:space-between;align-items:center;gap:10px;border:1px solid var(--border);border-radius:13px;padding:10px 12px}.roomitem>div{min-width:0;overflow-wrap:anywhere}.roomitem button{margin:0;flex:none}.notice{padding:12px 14px;border-radius:12px;margin:12px 0;background:#fff6de;color:#805c1b;font-size:.88rem;line-height:1.6}.error{background:#fff0f0;color:#a02020}.scoregrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.scorecard{position:relative;background:#fff;border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px;min-width:0;border-top:6px solid var(--team);min-height:176px}.scorelabel{display:flex;justify-content:space-between;align-items:center;gap:8px}.teamtag{background:color-mix(in srgb,var(--team) 12%,white);color:var(--team);padding:7px 11px;border-radius:999px;font-weight:850}.rank{font-size:.82rem;color:var(--muted)}.big{font-variant-numeric:tabular-nums;font-weight:900;letter-spacing:-.055em;font-size:clamp(2.2rem,5vw,4.2rem);line-height:1.1;margin:22px 0 4px;color:var(--team);overflow:hidden}.summary{margin-top:16px;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}.summary strong{font-size:1.3rem;font-variant-numeric:tabular-nums}.student{max-width:520px;margin:auto;padding:18px 16px calc(20px + env(safe-area-inset-bottom))}.student .top{margin-bottom:14px}.student-score{background:var(--team);color:white;border-radius:26px;padding:24px 20px 22px;text-align:center;box-shadow:var(--shadow)}.student-score .eyebrow{color:#ffffffc9}.student-score .big{font-size:clamp(3.8rem,15vw,6rem);color:white;margin:16px 0 2px;letter-spacing:-.055em}.class-title{font-size:.91rem;opacity:.88;overflow-wrap:anywhere}.student-actions{display:grid;gap:12px;margin-top:18px}.plus100{background:var(--team);color:white;font-size:2.1rem;min-height:96px;box-shadow:var(--shadow)}.quick-adds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.quick-adds button{min-height:76px;font-size:clamp(1.12rem,5.6vw,1.7rem);font-weight:900;padding:12px 5px;background:color-mix(in srgb,var(--team) 12%,white);color:var(--team);border:1px solid color-mix(in srgb,var(--team) 24%,white);white-space:nowrap}.quick-adds button:first-child{background:var(--team);color:white}.quick-label{font-size:.95rem;font-weight:800;margin-bottom:0}.custom{display:flex;gap:8px;align-items:center}.custom button{flex:none}.history{margin-top:16px}.history h2{margin-bottom:8px}.event{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:10px 0;border-top:1px solid var(--border);font-variant-numeric:tabular-nums}.event strong{color:#16845d}.event .negative{color:#c44242}.event time{color:var(--muted);font-size:.75rem}.event .after{font-weight:750}.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#10263b;color:#fff;padding:12px 17px;border-radius:12px;max-width:95vw;z-index:10;box-shadow:0 8px 20px #0002;text-align:center}.projection .wrap{max-width:none;padding:24px}.projection .controls,.projection .admin-only,.projection .brandmark{display:none}.projection .scoregrid{gap:20px}.projection .big{font-size:clamp(3rem,7.4vw,7rem)}.projection .scorecard{min-height:225px}.proj-exit{position:fixed;right:12px;bottom:12px;z-index:3;opacity:.65}.modal{position:fixed;inset:0;z-index:8;background:#12263b80;display:grid;place-items:center;padding:16px;overflow:auto}.modalpanel{background:white;max-width:690px;width:100%;max-height:90dvh;overflow:auto;border-radius:20px;padding:22px;box-shadow:0 18px 70px #0002}.modalhead{display:flex;align-items:center;justify-content:space-between;gap:10px}.qrpreview{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}.qrcard{border:1px solid var(--border);border-radius:12px;padding:8px;text-align:center}.qrcard canvas{width:100%;max-width:165px;image-rendering:pixelated}.qrcard strong{display:block;font-size:.95rem;margin:4px}.print-area{display:none}.footer{font-size:.75rem;color:var(--muted);text-align:center;margin:25px 0 0}.loading{padding:45px;text-align:center}.minipill{display:inline-block;font-size:.75rem;padding:3px 6px;border-radius:7px;background:#edf3fa;color:var(--muted)}@media(max-width:730px){.scoregrid{grid-template-columns:repeat(2,1fr);gap:11px}.scorecard{padding:13px;min-height:138px}.big{margin:15px 0 4px}.hero{align-items:flex-start;flex-direction:column}.wrap{padding:16px 12px 30px}.panel{padding:16px}.setup{margin:20px auto}.projection .big{font-size:clamp(2rem,9vw,5rem)}.projection .scorecard{min-height:150px}.qrpreview{grid-template-columns:repeat(2,1fr)}}
+@page{size:A4 portrait;margin:12mm}@media print{html,body{margin:0!important;background:#fff!important}body.printing #app,body.printing #modal,body.printing #toast,body.printing .proj-exit{display:none!important}body.printing .print-area{display:block!important}.print-sheet{width:100%;height:267mm;break-after:page;page-break-after:always;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#000}.print-sheet:last-child{break-after:auto;page-break-after:auto}.print-sheet h1{font-size:38pt;margin:0 0 7mm}.print-sheet h2{font-size:18pt;max-width:94%;overflow-wrap:anywhere}.print-sheet canvas{width:105mm;height:105mm;image-rendering:pixelated;margin:10mm 0}.print-sheet p{font-size:14pt;line-height:1.7;max-width:165mm}.print-sheet .tiny{font-size:10pt;margin-top:10mm;color:#555}body:not(.printing) .controls{display:none!important}}
+.login-panel{max-width:440px;margin:clamp(35px,12vh,140px) auto;padding:30px}.login-panel .brandmark{width:54px;height:54px;font-size:1.7rem;margin-bottom:18px}.login-panel h1{font-size:1.85rem;margin:10px 0}.login-panel label{display:block;margin:22px 0 8px;font-weight:750}.login-panel button{width:100%;margin-top:14px;min-height:48px}.login-panel .sub{margin-top:10px}</style></head><body><main id="app"><div class="wrap loading">載入計分器…</div></main><div id="modal" class="modal hidden" aria-hidden="true"></div><div id="toast" class="toast hidden" role="status"></div><div id="printarea" class="print-area"></div>
+<script>
+    /* Embedded QRCode encoder. Original Kazuhiko Arase (c) 2009, MIT License;
+       adapted in qrcode-terminal vendor/QRCode, Apache-2.0 package. Bundled for offline/local QR creation.
+       License acknowledgements retained; see appended license notice. */
+        const EmbeddedQRCode = (() => {
+      const modules = Object.create(null), cache = Object.create(null);
+      function require(name) {
+        if (cache[name]) return cache[name].exports;
+        if (!modules[name]) throw new Error('Missing QR encoder module: ' + name);
+        const module = {exports:{}}; cache[name]=module;
+        modules[name](module, module.exports, require);
+        return module.exports;
+      }
+      modules["./QR8bitByte"] = (module, exports, require) => {
+var QRMode = require('./QRMode');
+
+function QR8bitByte(data) {
+	this.mode = QRMode.MODE_8BIT_BYTE;
+	this.data = data;
+}
+
+QR8bitByte.prototype = {
+
+	getLength : function() {
+		return this.data.length;
+	},
+	
+	write : function(buffer) {
+		for (var i = 0; i < this.data.length; i++) {
+			// not JIS ...
+			buffer.put(this.data.charCodeAt(i), 8);
+		}
+	}
+};
+
+module.exports = QR8bitByte;
+
+      };
+      modules["./QRBitBuffer"] = (module, exports, require) => {
+function QRBitBuffer() {
+	this.buffer = [];
+	this.length = 0;
+}
+
+QRBitBuffer.prototype = {
+
+	get : function(index) {
+		var bufIndex = Math.floor(index / 8);
+		return ( (this.buffer[bufIndex] >>> (7 - index % 8) ) & 1) == 1;
+	},
+	
+	put : function(num, length) {
+		for (var i = 0; i < length; i++) {
+			this.putBit( ( (num >>> (length - i - 1) ) & 1) == 1);
+		}
+	},
+	
+	getLengthInBits : function() {
+		return this.length;
+	},
+	
+	putBit : function(bit) {
+	
+		var bufIndex = Math.floor(this.length / 8);
+		if (this.buffer.length <= bufIndex) {
+			this.buffer.push(0);
+		}
+	
+		if (bit) {
+			this.buffer[bufIndex] |= (0x80 >>> (this.length % 8) );
+		}
+	
+		this.length++;
+	}
+};
+
+module.exports = QRBitBuffer;
+
+      };
+      modules["./QRErrorCorrectLevel"] = (module, exports, require) => {
+module.exports = {
+	L : 1,
+	M : 0,
+	Q : 3,
+	H : 2
+};
+
+
+      };
+      modules["./QRMaskPattern"] = (module, exports, require) => {
+module.exports = {
+	PATTERN000 : 0,
+	PATTERN001 : 1,
+	PATTERN010 : 2,
+	PATTERN011 : 3,
+	PATTERN100 : 4,
+	PATTERN101 : 5,
+	PATTERN110 : 6,
+	PATTERN111 : 7
+};
+
+      };
+      modules["./QRMath"] = (module, exports, require) => {
+var QRMath = {
+
+	glog : function(n) {
+	
+		if (n < 1) {
+			throw new Error("glog(" + n + ")");
+		}
+		
+		return QRMath.LOG_TABLE[n];
+	},
+	
+	gexp : function(n) {
+	
+		while (n < 0) {
+			n += 255;
+		}
+	
+		while (n >= 256) {
+			n -= 255;
+		}
+	
+		return QRMath.EXP_TABLE[n];
+	},
+	
+	EXP_TABLE : new Array(256),
+	
+	LOG_TABLE : new Array(256)
+
+};
+	
+for (var i = 0; i < 8; i++) {
+	QRMath.EXP_TABLE[i] = 1 << i;
+}
+for (var i = 8; i < 256; i++) {
+	QRMath.EXP_TABLE[i] = QRMath.EXP_TABLE[i - 4]
+		^ QRMath.EXP_TABLE[i - 5]
+		^ QRMath.EXP_TABLE[i - 6]
+		^ QRMath.EXP_TABLE[i - 8];
+}
+for (var i = 0; i < 255; i++) {
+	QRMath.LOG_TABLE[QRMath.EXP_TABLE[i] ] = i;
+}
+
+module.exports = QRMath;
+
+      };
+      modules["./QRMode"] = (module, exports, require) => {
+module.exports = {
+    MODE_NUMBER :       1 << 0,
+    MODE_ALPHA_NUM :    1 << 1,
+    MODE_8BIT_BYTE :    1 << 2,
+    MODE_KANJI :        1 << 3
+};
+
+      };
+      modules["./QRPolynomial"] = (module, exports, require) => {
+var QRMath = require('./QRMath');
+
+function QRPolynomial(num, shift) {
+	if (num.length === undefined) {
+		throw new Error(num.length + "/" + shift);
+	}
+
+	var offset = 0;
+
+	while (offset < num.length && num[offset] === 0) {
+		offset++;
+	}
+
+	this.num = new Array(num.length - offset + shift);
+	for (var i = 0; i < num.length - offset; i++) {
+		this.num[i] = num[i + offset];
+	}
+}
+
+QRPolynomial.prototype = {
+
+	get : function(index) {
+		return this.num[index];
+	},
+	
+	getLength : function() {
+		return this.num.length;
+	},
+	
+	multiply : function(e) {
+	
+		var num = new Array(this.getLength() + e.getLength() - 1);
+	
+		for (var i = 0; i < this.getLength(); i++) {
+			for (var j = 0; j < e.getLength(); j++) {
+				num[i + j] ^= QRMath.gexp(QRMath.glog(this.get(i) ) + QRMath.glog(e.get(j) ) );
+			}
+		}
+	
+		return new QRPolynomial(num, 0);
+	},
+	
+	mod : function(e) {
+	
+		if (this.getLength() - e.getLength() < 0) {
+			return this;
+		}
+	
+		var ratio = QRMath.glog(this.get(0) ) - QRMath.glog(e.get(0) );
+	
+		var num = new Array(this.getLength() );
+		
+		for (var i = 0; i < this.getLength(); i++) {
+			num[i] = this.get(i);
+		}
+		
+		for (var x = 0; x < e.getLength(); x++) {
+			num[x] ^= QRMath.gexp(QRMath.glog(e.get(x) ) + ratio);
+		}
+	
+		// recursive call
+		return new QRPolynomial(num, 0).mod(e);
+	}
+};
+
+module.exports = QRPolynomial;
+
+      };
+      modules["./QRRSBlock"] = (module, exports, require) => {
+var QRErrorCorrectLevel = require('./QRErrorCorrectLevel');
+
+function QRRSBlock(totalCount, dataCount) {
+	this.totalCount = totalCount;
+	this.dataCount  = dataCount;
+}
+
+QRRSBlock.RS_BLOCK_TABLE = [
+
+	// L
+	// M
+	// Q
+	// H
+
+	// 1
+	[1, 26, 19],
+	[1, 26, 16],
+	[1, 26, 13],
+	[1, 26, 9],
+	
+	// 2
+	[1, 44, 34],
+	[1, 44, 28],
+	[1, 44, 22],
+	[1, 44, 16],
+
+	// 3
+	[1, 70, 55],
+	[1, 70, 44],
+	[2, 35, 17],
+	[2, 35, 13],
+
+	// 4		
+	[1, 100, 80],
+	[2, 50, 32],
+	[2, 50, 24],
+	[4, 25, 9],
+	
+	// 5
+	[1, 134, 108],
+	[2, 67, 43],
+	[2, 33, 15, 2, 34, 16],
+	[2, 33, 11, 2, 34, 12],
+	
+	// 6
+	[2, 86, 68],
+	[4, 43, 27],
+	[4, 43, 19],
+	[4, 43, 15],
+	
+	// 7		
+	[2, 98, 78],
+	[4, 49, 31],
+	[2, 32, 14, 4, 33, 15],
+	[4, 39, 13, 1, 40, 14],
+	
+	// 8
+	[2, 121, 97],
+	[2, 60, 38, 2, 61, 39],
+	[4, 40, 18, 2, 41, 19],
+	[4, 40, 14, 2, 41, 15],
+	
+	// 9
+	[2, 146, 116],
+	[3, 58, 36, 2, 59, 37],
+	[4, 36, 16, 4, 37, 17],
+	[4, 36, 12, 4, 37, 13],
+	
+	// 10		
+	[2, 86, 68, 2, 87, 69],
+	[4, 69, 43, 1, 70, 44],
+	[6, 43, 19, 2, 44, 20],
+	[6, 43, 15, 2, 44, 16],
+
+	// 11
+	[4, 101, 81],
+	[1, 80, 50, 4, 81, 51],
+	[4, 50, 22, 4, 51, 23],
+	[3, 36, 12, 8, 37, 13],
+
+	// 12
+	[2, 116, 92, 2, 117, 93],
+	[6, 58, 36, 2, 59, 37],
+	[4, 46, 20, 6, 47, 21],
+	[7, 42, 14, 4, 43, 15],
+
+	// 13
+	[4, 133, 107],
+	[8, 59, 37, 1, 60, 38],
+	[8, 44, 20, 4, 45, 21],
+	[12, 33, 11, 4, 34, 12],
+
+	// 14
+	[3, 145, 115, 1, 146, 116],
+	[4, 64, 40, 5, 65, 41],
+	[11, 36, 16, 5, 37, 17],
+	[11, 36, 12, 5, 37, 13],
+
+	// 15
+	[5, 109, 87, 1, 110, 88],
+	[5, 65, 41, 5, 66, 42],
+	[5, 54, 24, 7, 55, 25],
+	[11, 36, 12],
+
+	// 16
+	[5, 122, 98, 1, 123, 99],
+	[7, 73, 45, 3, 74, 46],
+	[15, 43, 19, 2, 44, 20],
+	[3, 45, 15, 13, 46, 16],
+
+	// 17
+	[1, 135, 107, 5, 136, 108],
+	[10, 74, 46, 1, 75, 47],
+	[1, 50, 22, 15, 51, 23],
+	[2, 42, 14, 17, 43, 15],
+
+	// 18
+	[5, 150, 120, 1, 151, 121],
+	[9, 69, 43, 4, 70, 44],
+	[17, 50, 22, 1, 51, 23],
+	[2, 42, 14, 19, 43, 15],
+
+	// 19
+	[3, 141, 113, 4, 142, 114],
+	[3, 70, 44, 11, 71, 45],
+	[17, 47, 21, 4, 48, 22],
+	[9, 39, 13, 16, 40, 14],
+
+	// 20
+	[3, 135, 107, 5, 136, 108],
+	[3, 67, 41, 13, 68, 42],
+	[15, 54, 24, 5, 55, 25],
+	[15, 43, 15, 10, 44, 16],
+
+	// 21
+	[4, 144, 116, 4, 145, 117],
+	[17, 68, 42],
+	[17, 50, 22, 6, 51, 23],
+	[19, 46, 16, 6, 47, 17],
+
+	// 22
+	[2, 139, 111, 7, 140, 112],
+	[17, 74, 46],
+	[7, 54, 24, 16, 55, 25],
+	[34, 37, 13],
+
+	// 23
+	[4, 151, 121, 5, 152, 122],
+	[4, 75, 47, 14, 76, 48],
+	[11, 54, 24, 14, 55, 25],
+	[16, 45, 15, 14, 46, 16],
+
+	// 24
+	[6, 147, 117, 4, 148, 118],
+	[6, 73, 45, 14, 74, 46],
+	[11, 54, 24, 16, 55, 25],
+	[30, 46, 16, 2, 47, 17],
+
+	// 25
+	[8, 132, 106, 4, 133, 107],
+	[8, 75, 47, 13, 76, 48],
+	[7, 54, 24, 22, 55, 25],
+	[22, 45, 15, 13, 46, 16],
+
+	// 26
+	[10, 142, 114, 2, 143, 115],
+	[19, 74, 46, 4, 75, 47],
+	[28, 50, 22, 6, 51, 23],
+	[33, 46, 16, 4, 47, 17],
+
+	// 27
+	[8, 152, 122, 4, 153, 123],
+	[22, 73, 45, 3, 74, 46],
+	[8, 53, 23, 26, 54, 24],
+	[12, 45, 15, 28, 46, 16],
+
+	// 28
+	[3, 147, 117, 10, 148, 118],
+	[3, 73, 45, 23, 74, 46],
+	[4, 54, 24, 31, 55, 25],
+	[11, 45, 15, 31, 46, 16],
+
+	// 29
+	[7, 146, 116, 7, 147, 117],
+	[21, 73, 45, 7, 74, 46],
+	[1, 53, 23, 37, 54, 24],
+	[19, 45, 15, 26, 46, 16],
+
+	// 30
+	[5, 145, 115, 10, 146, 116],
+	[19, 75, 47, 10, 76, 48],
+	[15, 54, 24, 25, 55, 25],
+	[23, 45, 15, 25, 46, 16],
+
+	// 31
+	[13, 145, 115, 3, 146, 116],
+	[2, 74, 46, 29, 75, 47],
+	[42, 54, 24, 1, 55, 25],
+	[23, 45, 15, 28, 46, 16],
+
+	// 32
+	[17, 145, 115],
+	[10, 74, 46, 23, 75, 47],
+	[10, 54, 24, 35, 55, 25],
+	[19, 45, 15, 35, 46, 16],
+
+	// 33
+	[17, 145, 115, 1, 146, 116],
+	[14, 74, 46, 21, 75, 47],
+	[29, 54, 24, 19, 55, 25],
+	[11, 45, 15, 46, 46, 16],
+
+	// 34
+	[13, 145, 115, 6, 146, 116],
+	[14, 74, 46, 23, 75, 47],
+	[44, 54, 24, 7, 55, 25],
+	[59, 46, 16, 1, 47, 17],
+
+	// 35
+	[12, 151, 121, 7, 152, 122],
+	[12, 75, 47, 26, 76, 48],
+	[39, 54, 24, 14, 55, 25],
+	[22, 45, 15, 41, 46, 16],
+
+	// 36
+	[6, 151, 121, 14, 152, 122],
+	[6, 75, 47, 34, 76, 48],
+	[46, 54, 24, 10, 55, 25],
+	[2, 45, 15, 64, 46, 16],
+
+	// 37
+	[17, 152, 122, 4, 153, 123],
+	[29, 74, 46, 14, 75, 47],
+	[49, 54, 24, 10, 55, 25],
+	[24, 45, 15, 46, 46, 16],
+
+	// 38
+	[4, 152, 122, 18, 153, 123],
+	[13, 74, 46, 32, 75, 47],
+	[48, 54, 24, 14, 55, 25],
+	[42, 45, 15, 32, 46, 16],
+
+	// 39
+	[20, 147, 117, 4, 148, 118],
+	[40, 75, 47, 7, 76, 48],
+	[43, 54, 24, 22, 55, 25],
+	[10, 45, 15, 67, 46, 16],
+
+	// 40
+	[19, 148, 118, 6, 149, 119],
+	[18, 75, 47, 31, 76, 48],
+	[34, 54, 24, 34, 55, 25],
+	[20, 45, 15, 61, 46, 16]
+];
+
+QRRSBlock.getRSBlocks = function(typeNumber, errorCorrectLevel) {
+	
+	var rsBlock = QRRSBlock.getRsBlockTable(typeNumber, errorCorrectLevel);
+	
+	if (rsBlock === undefined) {
+		throw new Error("bad rs block @ typeNumber:" + typeNumber + "/errorCorrectLevel:" + errorCorrectLevel);
+	}
+
+	var length = rsBlock.length / 3;
+	
+	var list = [];
+	
+	for (var i = 0; i < length; i++) {
+
+		var count = rsBlock[i * 3 + 0];
+		var totalCount = rsBlock[i * 3 + 1];
+		var dataCount  = rsBlock[i * 3 + 2];
+
+		for (var j = 0; j < count; j++) {
+			list.push(new QRRSBlock(totalCount, dataCount) );	
+		}
+	}
+	
+	return list;
+};
+
+QRRSBlock.getRsBlockTable = function(typeNumber, errorCorrectLevel) {
+
+	switch(errorCorrectLevel) {
+	case QRErrorCorrectLevel.L :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 0];
+	case QRErrorCorrectLevel.M :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 1];
+	case QRErrorCorrectLevel.Q :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 2];
+	case QRErrorCorrectLevel.H :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 3];
+	default :
+		return undefined;
+	}
+};
+
+module.exports = QRRSBlock;
+
+      };
+      modules["./QRUtil"] = (module, exports, require) => {
+var QRMode = require('./QRMode');
+var QRPolynomial = require('./QRPolynomial');
+var QRMath = require('./QRMath');
+var QRMaskPattern = require('./QRMaskPattern');
+
+var QRUtil = {
+
+    PATTERN_POSITION_TABLE : [
+        [],
+        [6, 18],
+        [6, 22],
+        [6, 26],
+        [6, 30],
+        [6, 34],
+        [6, 22, 38],
+        [6, 24, 42],
+        [6, 26, 46],
+        [6, 28, 50],
+        [6, 30, 54],        
+        [6, 32, 58],
+        [6, 34, 62],
+        [6, 26, 46, 66],
+        [6, 26, 48, 70],
+        [6, 26, 50, 74],
+        [6, 30, 54, 78],
+        [6, 30, 56, 82],
+        [6, 30, 58, 86],
+        [6, 34, 62, 90],
+        [6, 28, 50, 72, 94],
+        [6, 26, 50, 74, 98],
+        [6, 30, 54, 78, 102],
+        [6, 28, 54, 80, 106],
+        [6, 32, 58, 84, 110],
+        [6, 30, 58, 86, 114],
+        [6, 34, 62, 90, 118],
+        [6, 26, 50, 74, 98, 122],
+        [6, 30, 54, 78, 102, 126],
+        [6, 26, 52, 78, 104, 130],
+        [6, 30, 56, 82, 108, 134],
+        [6, 34, 60, 86, 112, 138],
+        [6, 30, 58, 86, 114, 142],
+        [6, 34, 62, 90, 118, 146],
+        [6, 30, 54, 78, 102, 126, 150],
+        [6, 24, 50, 76, 102, 128, 154],
+        [6, 28, 54, 80, 106, 132, 158],
+        [6, 32, 58, 84, 110, 136, 162],
+        [6, 26, 54, 82, 110, 138, 166],
+        [6, 30, 58, 86, 114, 142, 170]
+    ],
+
+    G15 : (1 << 10) | (1 << 8) | (1 << 5) | (1 << 4) | (1 << 2) | (1 << 1) | (1 << 0),
+    G18 : (1 << 12) | (1 << 11) | (1 << 10) | (1 << 9) | (1 << 8) | (1 << 5) | (1 << 2) | (1 << 0),
+    G15_MASK : (1 << 14) | (1 << 12) | (1 << 10)    | (1 << 4) | (1 << 1),
+
+    getBCHTypeInfo : function(data) {
+        var d = data << 10;
+        while (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G15) >= 0) {
+            d ^= (QRUtil.G15 << (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G15) ) );    
+        }
+        return ( (data << 10) | d) ^ QRUtil.G15_MASK;
+    },
+
+    getBCHTypeNumber : function(data) {
+        var d = data << 12;
+        while (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G18) >= 0) {
+            d ^= (QRUtil.G18 << (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G18) ) );    
+        }
+        return (data << 12) | d;
+    },
+
+    getBCHDigit : function(data) {
+
+        var digit = 0;
+
+        while (data !== 0) {
+            digit++;
+            data >>>= 1;
+        }
+
+        return digit;
+    },
+
+    getPatternPosition : function(typeNumber) {
+        return QRUtil.PATTERN_POSITION_TABLE[typeNumber - 1];
+    },
+
+    getMask : function(maskPattern, i, j) {
+        
+        switch (maskPattern) {
+            
+        case QRMaskPattern.PATTERN000 : return (i + j) % 2 === 0;
+        case QRMaskPattern.PATTERN001 : return i % 2 === 0;
+        case QRMaskPattern.PATTERN010 : return j % 3 === 0;
+        case QRMaskPattern.PATTERN011 : return (i + j) % 3 === 0;
+        case QRMaskPattern.PATTERN100 : return (Math.floor(i / 2) + Math.floor(j / 3) ) % 2 === 0;
+        case QRMaskPattern.PATTERN101 : return (i * j) % 2 + (i * j) % 3 === 0;
+        case QRMaskPattern.PATTERN110 : return ( (i * j) % 2 + (i * j) % 3) % 2 === 0;
+        case QRMaskPattern.PATTERN111 : return ( (i * j) % 3 + (i + j) % 2) % 2 === 0;
+
+        default :
+            throw new Error("bad maskPattern:" + maskPattern);
+        }
+    },
+
+    getErrorCorrectPolynomial : function(errorCorrectLength) {
+
+        var a = new QRPolynomial([1], 0);
+
+        for (var i = 0; i < errorCorrectLength; i++) {
+            a = a.multiply(new QRPolynomial([1, QRMath.gexp(i)], 0) );
+        }
+
+        return a;
+    },
+
+    getLengthInBits : function(mode, type) {
+
+        if (1 <= type && type < 10) {
+
+            // 1 - 9
+
+            switch(mode) {
+            case QRMode.MODE_NUMBER     : return 10;
+            case QRMode.MODE_ALPHA_NUM  : return 9;
+            case QRMode.MODE_8BIT_BYTE  : return 8;
+            case QRMode.MODE_KANJI      : return 8;
+            default :
+                throw new Error("mode:" + mode);
+            }
+
+        } else if (type < 27) {
+
+            // 10 - 26
+
+            switch(mode) {
+            case QRMode.MODE_NUMBER     : return 12;
+            case QRMode.MODE_ALPHA_NUM  : return 11;
+            case QRMode.MODE_8BIT_BYTE  : return 16;
+            case QRMode.MODE_KANJI      : return 10;
+            default :
+                throw new Error("mode:" + mode);
+            }
+
+        } else if (type < 41) {
+
+            // 27 - 40
+
+            switch(mode) {
+            case QRMode.MODE_NUMBER     : return 14;
+            case QRMode.MODE_ALPHA_NUM  : return 13;
+            case QRMode.MODE_8BIT_BYTE  : return 16;
+            case QRMode.MODE_KANJI      : return 12;
+            default :
+                throw new Error("mode:" + mode);
+            }
+
+        } else {
+            throw new Error("type:" + type);
+        }
+    },
+
+    getLostPoint : function(qrCode) {
+        
+        var moduleCount = qrCode.getModuleCount();
+        var lostPoint = 0;
+        var row = 0; 
+        var col = 0;
+
+        
+        // LEVEL1
+        
+        for (row = 0; row < moduleCount; row++) {
+
+            for (col = 0; col < moduleCount; col++) {
+
+                var sameCount = 0;
+                var dark = qrCode.isDark(row, col);
+
+                for (var r = -1; r <= 1; r++) {
+
+                    if (row + r < 0 || moduleCount <= row + r) {
+                        continue;
+                    }
+
+                    for (var c = -1; c <= 1; c++) {
+
+                        if (col + c < 0 || moduleCount <= col + c) {
+                            continue;
+                        }
+
+                        if (r === 0 && c === 0) {
+                            continue;
+                        }
+
+                        if (dark === qrCode.isDark(row + r, col + c) ) {
+                            sameCount++;
+                        }
+                    }
+                }
+
+                if (sameCount > 5) {
+                    lostPoint += (3 + sameCount - 5);
+                }
+            }
+        }
+
+        // LEVEL2
+
+        for (row = 0; row < moduleCount - 1; row++) {
+            for (col = 0; col < moduleCount - 1; col++) {
+                var count = 0;
+                if (qrCode.isDark(row,     col    ) ) count++;
+                if (qrCode.isDark(row + 1, col    ) ) count++;
+                if (qrCode.isDark(row,     col + 1) ) count++;
+                if (qrCode.isDark(row + 1, col + 1) ) count++;
+                if (count === 0 || count === 4) {
+                    lostPoint += 3;
+                }
+            }
+        }
+
+        // LEVEL3
+
+        for (row = 0; row < moduleCount; row++) {
+            for (col = 0; col < moduleCount - 6; col++) {
+                if (qrCode.isDark(row, col) && 
+                        !qrCode.isDark(row, col + 1) && 
+                         qrCode.isDark(row, col + 2) && 
+                         qrCode.isDark(row, col + 3) && 
+                         qrCode.isDark(row, col + 4) && 
+                        !qrCode.isDark(row, col + 5) && 
+                         qrCode.isDark(row, col + 6) ) {
+                    lostPoint += 40;
+                }
+            }
+        }
+
+        for (col = 0; col < moduleCount; col++) {
+            for (row = 0; row < moduleCount - 6; row++) {
+                if (qrCode.isDark(row, col) &&
+                        !qrCode.isDark(row + 1, col) &&
+                         qrCode.isDark(row + 2, col) &&
+                         qrCode.isDark(row + 3, col) &&
+                         qrCode.isDark(row + 4, col) &&
+                        !qrCode.isDark(row + 5, col) &&
+                         qrCode.isDark(row + 6, col) ) {
+                    lostPoint += 40;
+                }
+            }
+        }
+
+        // LEVEL4
+        
+        var darkCount = 0;
+
+        for (col = 0; col < moduleCount; col++) {
+            for (row = 0; row < moduleCount; row++) {
+                if (qrCode.isDark(row, col) ) {
+                    darkCount++;
+                }
+            }
+        }
+        
+        var ratio = Math.abs(100 * darkCount / moduleCount / moduleCount - 50) / 5;
+        lostPoint += ratio * 10;
+
+        return lostPoint;       
+    }
+
+};
+
+module.exports = QRUtil;
+
+      };
+      modules["./index"] = (module, exports, require) => {
+//---------------------------------------------------------------------
+// QRCode for JavaScript
+//
+// Copyright (c) 2009 Kazuhiko Arase
+//
+// URL: http://www.d-project.com/
+//
+// Licensed under the MIT license:
+//   http://www.opensource.org/licenses/mit-license.php
+//
+// The word "QR Code" is registered trademark of 
+// DENSO WAVE INCORPORATED
+//   http://www.denso-wave.com/qrcode/faqpatent-e.html
+//
+//---------------------------------------------------------------------
+// Modified to work in node for this project (and some refactoring)
+//---------------------------------------------------------------------
+
+var QR8bitByte = require('./QR8bitByte');
+var QRUtil = require('./QRUtil');
+var QRPolynomial = require('./QRPolynomial');
+var QRRSBlock = require('./QRRSBlock');
+var QRBitBuffer = require('./QRBitBuffer');
+
+function QRCode(typeNumber, errorCorrectLevel) {
+	this.typeNumber = typeNumber;
+	this.errorCorrectLevel = errorCorrectLevel;
+	this.modules = null;
+	this.moduleCount = 0;
+	this.dataCache = null;
+	this.dataList = [];
+}
+
+QRCode.prototype = {
+	
+	addData : function(data) {
+		var newData = new QR8bitByte(data);
+		this.dataList.push(newData);
+		this.dataCache = null;
+	},
+	
+	isDark : function(row, col) {
+		if (row < 0 || this.moduleCount <= row || col < 0 || this.moduleCount <= col) {
+			throw new Error(row + "," + col);
+		}
+		return this.modules[row][col];
+	},
+
+	getModuleCount : function() {
+		return this.moduleCount;
+	},
+	
+	make : function() {
+		// Calculate automatically typeNumber if provided is < 1
+		if (this.typeNumber < 1 ){
+			var typeNumber = 1;
+			for (typeNumber = 1; typeNumber < 40; typeNumber++) {
+				var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, this.errorCorrectLevel);
+
+				var buffer = new QRBitBuffer();
+				var totalDataCount = 0;
+				for (var i = 0; i < rsBlocks.length; i++) {
+					totalDataCount += rsBlocks[i].dataCount;
+				}
+
+				for (var x = 0; x < this.dataList.length; x++) {
+					var data = this.dataList[x];
+					buffer.put(data.mode, 4);
+					buffer.put(data.getLength(), QRUtil.getLengthInBits(data.mode, typeNumber) );
+					data.write(buffer);
+				}
+				if (buffer.getLengthInBits() <= totalDataCount * 8)
+					break;
+			}
+			this.typeNumber = typeNumber;
+		}
+		this.makeImpl(false, this.getBestMaskPattern() );
+	},
+	
+	makeImpl : function(test, maskPattern) {
+		
+		this.moduleCount = this.typeNumber * 4 + 17;
+		this.modules = new Array(this.moduleCount);
+		
+		for (var row = 0; row < this.moduleCount; row++) {
+			
+			this.modules[row] = new Array(this.moduleCount);
+			
+			for (var col = 0; col < this.moduleCount; col++) {
+				this.modules[row][col] = null;//(col + row) % 3;
+			}
+		}
+	
+		this.setupPositionProbePattern(0, 0);
+		this.setupPositionProbePattern(this.moduleCount - 7, 0);
+		this.setupPositionProbePattern(0, this.moduleCount - 7);
+		this.setupPositionAdjustPattern();
+		this.setupTimingPattern();
+		this.setupTypeInfo(test, maskPattern);
+		
+		if (this.typeNumber >= 7) {
+			this.setupTypeNumber(test);
+		}
+	
+		if (this.dataCache === null) {
+			this.dataCache = QRCode.createData(this.typeNumber, this.errorCorrectLevel, this.dataList);
+		}
+	
+		this.mapData(this.dataCache, maskPattern);
+	},
+
+	setupPositionProbePattern : function(row, col)  {
+		
+		for (var r = -1; r <= 7; r++) {
+			
+			if (row + r <= -1 || this.moduleCount <= row + r) continue;
+			
+			for (var c = -1; c <= 7; c++) {
+				
+				if (col + c <= -1 || this.moduleCount <= col + c) continue;
+				
+				if ( (0 <= r && r <= 6 && (c === 0 || c === 6) ) || 
+                     (0 <= c && c <= 6 && (r === 0 || r === 6) ) || 
+                     (2 <= r && r <= 4 && 2 <= c && c <= 4) ) {
+					this.modules[row + r][col + c] = true;
+				} else {
+					this.modules[row + r][col + c] = false;
+				}
+			}		
+		}		
+	},
+	
+	getBestMaskPattern : function() {
+	
+		var minLostPoint = 0;
+		var pattern = 0;
+	
+		for (var i = 0; i < 8; i++) {
+			
+			this.makeImpl(true, i);
+	
+			var lostPoint = QRUtil.getLostPoint(this);
+	
+			if (i === 0 || minLostPoint >  lostPoint) {
+				minLostPoint = lostPoint;
+				pattern = i;
+			}
+		}
+	
+		return pattern;
+	},
+	
+	createMovieClip : function(target_mc, instance_name, depth) {
+	
+		var qr_mc = target_mc.createEmptyMovieClip(instance_name, depth);
+		var cs = 1;
+	
+		this.make();
+
+		for (var row = 0; row < this.modules.length; row++) {
+			
+			var y = row * cs;
+			
+			for (var col = 0; col < this.modules[row].length; col++) {
+	
+				var x = col * cs;
+				var dark = this.modules[row][col];
+			
+				if (dark) {
+					qr_mc.beginFill(0, 100);
+					qr_mc.moveTo(x, y);
+					qr_mc.lineTo(x + cs, y);
+					qr_mc.lineTo(x + cs, y + cs);
+					qr_mc.lineTo(x, y + cs);
+					qr_mc.endFill();
+				}
+			}
+		}
+		
+		return qr_mc;
+	},
+
+	setupTimingPattern : function() {
+		
+		for (var r = 8; r < this.moduleCount - 8; r++) {
+			if (this.modules[r][6] !== null) {
+				continue;
+			}
+			this.modules[r][6] = (r % 2 === 0);
+		}
+	
+		for (var c = 8; c < this.moduleCount - 8; c++) {
+			if (this.modules[6][c] !== null) {
+				continue;
+			}
+			this.modules[6][c] = (c % 2 === 0);
+		}
+	},
+	
+	setupPositionAdjustPattern : function() {
+	
+		var pos = QRUtil.getPatternPosition(this.typeNumber);
+		
+		for (var i = 0; i < pos.length; i++) {
+		
+			for (var j = 0; j < pos.length; j++) {
+			
+				var row = pos[i];
+				var col = pos[j];
+				
+				if (this.modules[row][col] !== null) {
+					continue;
+				}
+				
+				for (var r = -2; r <= 2; r++) {
+				
+					for (var c = -2; c <= 2; c++) {
+					
+						if (Math.abs(r) === 2 || 
+                            Math.abs(c) === 2 ||
+                            (r === 0 && c === 0) ) {
+							this.modules[row + r][col + c] = true;
+						} else {
+							this.modules[row + r][col + c] = false;
+						}
+					}
+				}
+			}
+		}
+	},
+	
+	setupTypeNumber : function(test) {
+	
+		var bits = QRUtil.getBCHTypeNumber(this.typeNumber);
+        var mod;
+	
+		for (var i = 0; i < 18; i++) {
+			mod = (!test && ( (bits >> i) & 1) === 1);
+			this.modules[Math.floor(i / 3)][i % 3 + this.moduleCount - 8 - 3] = mod;
+		}
+	
+		for (var x = 0; x < 18; x++) {
+			mod = (!test && ( (bits >> x) & 1) === 1);
+			this.modules[x % 3 + this.moduleCount - 8 - 3][Math.floor(x / 3)] = mod;
+		}
+	},
+	
+	setupTypeInfo : function(test, maskPattern) {
+	
+		var data = (this.errorCorrectLevel << 3) | maskPattern;
+		var bits = QRUtil.getBCHTypeInfo(data);
+        var mod;
+	
+		// vertical		
+		for (var v = 0; v < 15; v++) {
+	
+			mod = (!test && ( (bits >> v) & 1) === 1);
+	
+			if (v < 6) {
+				this.modules[v][8] = mod;
+			} else if (v < 8) {
+				this.modules[v + 1][8] = mod;
+			} else {
+				this.modules[this.moduleCount - 15 + v][8] = mod;
+			}
+		}
+	
+		// horizontal
+		for (var h = 0; h < 15; h++) {
+	
+			mod = (!test && ( (bits >> h) & 1) === 1);
+			
+			if (h < 8) {
+				this.modules[8][this.moduleCount - h - 1] = mod;
+			} else if (h < 9) {
+				this.modules[8][15 - h - 1 + 1] = mod;
+			} else {
+				this.modules[8][15 - h - 1] = mod;
+			}
+		}
+	
+		// fixed module
+		this.modules[this.moduleCount - 8][8] = (!test);
+	
+	},
+	
+	mapData : function(data, maskPattern) {
+		
+		var inc = -1;
+		var row = this.moduleCount - 1;
+		var bitIndex = 7;
+		var byteIndex = 0;
+		
+		for (var col = this.moduleCount - 1; col > 0; col -= 2) {
+	
+			if (col === 6) col--;
+	
+			while (true) {
+	
+				for (var c = 0; c < 2; c++) {
+					
+					if (this.modules[row][col - c] === null) {
+						
+						var dark = false;
+	
+						if (byteIndex < data.length) {
+							dark = ( ( (data[byteIndex] >>> bitIndex) & 1) === 1);
+						}
+	
+						var mask = QRUtil.getMask(maskPattern, row, col - c);
+	
+						if (mask) {
+							dark = !dark;
+						}
+						
+						this.modules[row][col - c] = dark;
+						bitIndex--;
+	
+						if (bitIndex === -1) {
+							byteIndex++;
+							bitIndex = 7;
+						}
+					}
+				}
+								
+				row += inc;
+	
+				if (row < 0 || this.moduleCount <= row) {
+					row -= inc;
+					inc = -inc;
+					break;
+				}
+			}
+		}
+		
+	}
+
+};
+
+QRCode.PAD0 = 0xEC;
+QRCode.PAD1 = 0x11;
+
+QRCode.createData = function(typeNumber, errorCorrectLevel, dataList) {
+	
+	var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, errorCorrectLevel);
+	
+	var buffer = new QRBitBuffer();
+	
+	for (var i = 0; i < dataList.length; i++) {
+		var data = dataList[i];
+		buffer.put(data.mode, 4);
+		buffer.put(data.getLength(), QRUtil.getLengthInBits(data.mode, typeNumber) );
+		data.write(buffer);
+	}
+
+	// calc num max data.
+	var totalDataCount = 0;
+	for (var x = 0; x < rsBlocks.length; x++) {
+		totalDataCount += rsBlocks[x].dataCount;
+	}
+
+	if (buffer.getLengthInBits() > totalDataCount * 8) {
+		throw new Error("code length overflow. (" + 
+            buffer.getLengthInBits() + 
+            ">" +  
+            totalDataCount * 8 + 
+            ")");
+	}
+
+	// end code
+	if (buffer.getLengthInBits() + 4 <= totalDataCount * 8) {
+		buffer.put(0, 4);
+	}
+
+	// padding
+	while (buffer.getLengthInBits() % 8 !== 0) {
+		buffer.putBit(false);
+	}
+
+	// padding
+	while (true) {
+		
+		if (buffer.getLengthInBits() >= totalDataCount * 8) {
+			break;
+		}
+		buffer.put(QRCode.PAD0, 8);
+		
+		if (buffer.getLengthInBits() >= totalDataCount * 8) {
+			break;
+		}
+		buffer.put(QRCode.PAD1, 8);
+	}
+
+	return QRCode.createBytes(buffer, rsBlocks);
+};
+
+QRCode.createBytes = function(buffer, rsBlocks) {
+
+	var offset = 0;
+	
+	var maxDcCount = 0;
+	var maxEcCount = 0;
+	
+	var dcdata = new Array(rsBlocks.length);
+	var ecdata = new Array(rsBlocks.length);
+	
+	for (var r = 0; r < rsBlocks.length; r++) {
+
+		var dcCount = rsBlocks[r].dataCount;
+		var ecCount = rsBlocks[r].totalCount - dcCount;
+
+		maxDcCount = Math.max(maxDcCount, dcCount);
+		maxEcCount = Math.max(maxEcCount, ecCount);
+		
+		dcdata[r] = new Array(dcCount);
+		
+		for (var i = 0; i < dcdata[r].length; i++) {
+			dcdata[r][i] = 0xff & buffer.buffer[i + offset];
+		}
+		offset += dcCount;
+		
+		var rsPoly = QRUtil.getErrorCorrectPolynomial(ecCount);
+		var rawPoly = new QRPolynomial(dcdata[r], rsPoly.getLength() - 1);
+
+		var modPoly = rawPoly.mod(rsPoly);
+		ecdata[r] = new Array(rsPoly.getLength() - 1);
+		for (var x = 0; x < ecdata[r].length; x++) {
+            var modIndex = x + modPoly.getLength() - ecdata[r].length;
+			ecdata[r][x] = (modIndex >= 0)? modPoly.get(modIndex) : 0;
+		}
+
+	}
+	
+	var totalCodeCount = 0;
+	for (var y = 0; y < rsBlocks.length; y++) {
+		totalCodeCount += rsBlocks[y].totalCount;
+	}
+
+	var data = new Array(totalCodeCount);
+	var index = 0;
+
+	for (var z = 0; z < maxDcCount; z++) {
+		for (var s = 0; s < rsBlocks.length; s++) {
+			if (z < dcdata[s].length) {
+				data[index++] = dcdata[s][z];
+			}
+		}
+	}
+
+	for (var xx = 0; xx < maxEcCount; xx++) {
+		for (var t = 0; t < rsBlocks.length; t++) {
+			if (xx < ecdata[t].length) {
+				data[index++] = ecdata[t][xx];
+			}
+		}
+	}
+
+	return data;
+
+};
+
+module.exports = QRCode;
+
+      };
+      return require('./index');
+    })();
+    </script>
+<script>
+"use strict";
+const DATABASE_URL="https://training-76bd2-default-rtdb.asia-southeast1.firebasedatabase.app";
+
+const VERSION="1.0.1",ROOT="classroomGroupScore_v1",MAX=99900,ROOMS_KEY="clydeGroupScore.v1.rooms",PENDING_KEY="clydeGroupScore.v1.pending.",COLORS=["#1769aa","#087f78","#b96714","#7650b5","#397638","#b54870"];
+const $=s=>document.querySelector(s),app=$("#app"),modal=$("#modal"),printarea=$("#printarea"),toast=$("#toast");
+const esc=s=>String(s??"").replace(/[&<>"']/g,x=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[x]));
+const fmt=n=>Number.isInteger(n)?n.toLocaleString("zh-TW"):"—",tokenOK=s=>typeof s==="string"&&/^[a-f0-9]{32}$/.test(s);
+const uid=()=>Array.from(crypto.getRandomValues(new Uint8Array(16)),x=>x.toString(16).padStart(2,"0")).join("");
+const now=()=>Date.now(),dateLabel=t=>new Date(t).toLocaleString("zh-TW",{month:"numeric",day:"numeric",hour:"2-digit",minute:"2-digit"}),timeLabel=t=>new Date(t).toLocaleTimeString("zh-TW",{hour:"2-digit",minute:"2-digit",second:"2-digit"});
+const isScore=n=>Number.isInteger(n)&&n>=0&&n<=MAX&&n%100===0, isPos=n=>Number.isInteger(n)&&n>=100&&n<=MAX&&n%100===0;
+let db,connected=false,role="home",routeToken=null,room=null,groups=Array(6).fill(null),groupErr=Array(6).fill(""),me=null,routeSerial=0,unsubs=[],busy=false,working=false,projection=false,toastTimer=null,loaded=false,groupError="",roomError="",backendError="",qrBase="",pendingMessage="";
+function readStore(key,fallback){try{return JSON.parse(localStorage.getItem(key)||"null")??fallback}catch{return fallback}}
+function writeStore(key,value){localStorage.setItem(key,JSON.stringify(value));}
+function roomList(){const a=readStore(ROOMS_KEY,[]);return Array.isArray(a)?a.filter(r=>r&&tokenOK(r.key)):[]}
+function remember(r,status){const all=roomList().filter(x=>x.key!==r.key);writeStore(ROOMS_KEY,[{...r,status},...all])}
+function toastMsg(s){toast.textContent=s;toast.classList.remove("hidden");clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.classList.add("hidden"),3600)}
+function cleanSubs(){for(const f of unsubs)try{f()}catch{}unsubs=[]}
+function listen(ref,cb,err){ref.on("value",cb,err);unsubs.push(()=>ref.off("value",cb))}
+function refRoom(key){if(!tokenOK(key))throw Error("講師連結無效");return db.ref(ROOT+"/rooms/"+key)}
+function refGroup(key){if(!tokenOK(key))throw Error("組別連結無效");return db.ref(ROOT+"/groups/"+key)}
+function navigate(hash){if(location.hash===hash)openRoute();else location.hash=hash}
+function urlFor(kind,key,base=baseUrl()){const u=new URL(base);if(!["https:","http:"].includes(u.protocol))throw Error("請先部署到可由手機開啟的 HTTPS 或 HTTP 網址");u.hash=kind+"="+key;return u.href}
+function baseUrl(){if(/^https?:$/.test(location.protocol))return location.origin+location.pathname;return readStore("clydeGroupScore.v1.publicUrl","")}
+function statusHtml(){return '<span class="status '+(connected?"online":"offline")+'"><span class="dot"></span><span>'+ (backendError?"資料服務未載入":connected?"即時連線":"尚未連線")+'</span></span>'}
+function topHtml(){return '<div class="top"><div class="brand"><span class="brandmark">＋</span> 小組計分器 <span class="minipill admin-only">v'+VERSION+'</span></div>'+statusHtml()+'</div>'}
+function footer(){return '<div class="footer">課堂小組計分器 v'+VERSION+' · 跨裝置即時同步</div>'}
+function updateStatus(){for(const node of document.querySelectorAll(".status"))node.outerHTML=statusHtml()}
+function setOnline(v){connected=!!v;updateStatus();if(role==="home")renderHome();else if(role==="student"){renderStudent();if(v)resumePending()}else if(role==="teacher"){renderTeacher();if(v&&!room)recoverRoomIfNeeded()}}
+function validGroup(v,key){return v&&v.v===1&&v.id===key&&Number.isInteger(v.team)&&v.team>=1&&v.team<=6&&isScore(v.score)&&Number.isInteger(v.rev)&&v.rev>=0&&typeof v.title==="string"}
+function validRoom(v,key){return v&&v.v===1&&v.key===key&&typeof v.title==="string"&&Array.isArray(v.teams)&&v.teams.length===6&&v.teams.every((x,i)=>x&&x.team===i+1&&tokenOK(x.id))&&new Set(v.teams.map(x=>x.id)).size===6}
+function events(g){return Object.entries(g?.events||{}).filter(([id,e])=>tokenOK(id)&&e&&Number.isInteger(e.rev)).map(([id,e])=>({id,...e})).sort((a,b)=>b.rev-a.rev)}
+function lastUndoable(g){const es=events(g),undone=new Set(es.filter(e=>e.kind==="undo").map(e=>e.target));return es.find(e=>e.kind==="add"&&isPos(e.delta)&&!undone.has(e.id))||null}
+function homeNotice(){return backendError?'<div class="notice error">'+esc(backendError)+'</div>':!connected?'<div class="notice">正在連接 Firebase。連線成功後即可建立課堂；若持續沒有連線，請確認網路及新計分節點讀寫權限。</div>':""}
+function renderHome(){if(role!=="home")return;const prev=$("#roomtitle")?.value||"";app.innerHTML='<div class="wrap">'+topHtml()+'<section class="panel setup"><div class="eyebrow">講師端 · CLASSROOM SCORE</div><h1>建立一堂課的計分看板</h1><p class="sub">固定六組，每組有不同的專屬 QR Code。建立後即可列印六張 A4，不會將 QR 顯示於講師看板。</p>'+homeNotice()+'<label for="roomtitle">課程名稱</label><input id="roomtitle" maxlength="80" placeholder="例如：主管培訓｜小組競賽" value="'+esc(prev)+'"><button class="primary" id="create" '+(!connected||busy?"disabled":"")+'>'+(busy?"建立中…":"建立新課堂")+'</button> <button class="outline" id="gateLogout">登出講師</button><div class="sub" style="margin-top:12px">開始新課堂會建立新資料，不會清除舊課堂。請保存私人講師連結，以便換裝置復原。</div><div class="rooms" id="rooms"></div></section>'+footer()+'</div>';$("#create").onclick=()=>createRoom();$("#gateLogout").onclick=lockTeacher;$("#roomtitle").onkeydown=e=>{if(e.key==="Enter"&&!$("#create").disabled)createRoom()};const old=roomList();if(old.length){$("#rooms").innerHTML='<h2>最近課堂</h2>'+old.map((r,i)=>'<div class="roomitem"><div><b>'+esc(r.title||"未命名課堂")+'</b><div class="sub">'+esc(dateLabel(r.createdAt))+' '+(r.status==="ready"?"":"・建立未完成")+'</div></div><button data-open="'+i+'">開啟</button></div>').join("");$("#rooms").querySelectorAll("[data-open]").forEach(b=>b.onclick=()=>navigate("#teacher="+old[+b.dataset.open].key))}}
+async function tx(ref,fn){return await ref.transaction(fn,undefined,false)}
+async function createNode(ref,data,verify){const snap=await ref.once("value");if(snap.exists()){if(!verify(snap.val()))throw Error("資料識別碼衝突，已停止，未覆寫任何資料");return}const res=await tx(ref,cur=>cur===null?data:(verify(cur)?cur:undefined));if(!res.committed&&!verify(res.snapshot?.val()))throw Error("建立失敗，可能為 Firebase 權限或資料識別碼衝突")}
+async function finishPlan(plan){for(const t of plan.teams){const g={v:1,id:t.id,team:t.team,title:plan.title,createdAt:plan.createdAt,score:0,rev:0,updatedAt:plan.createdAt};await createNode(refGroup(t.id),g,v=>validGroup(v,t.id)&&v.team===t.team&&v.createdAt===plan.createdAt)}const info={v:1,key:plan.key,title:plan.title,createdAt:plan.createdAt,teams:plan.teams};await createNode(refRoom(plan.key),info,v=>validRoom(v,plan.key)&&v.createdAt===plan.createdAt&&v.teams.every((t,i)=>t.id===plan.teams[i].id));remember(plan,"ready")}
+async function createRoom(){if(busy||!connected)return;const title=($("#roomtitle").value.trim()||"小組競賽").slice(0,80);busy=true;let plan;try{plan={v:1,key:uid(),title,createdAt:now(),teams:Array.from({length:6},(_,i)=>({team:i+1,id:uid()}))};remember(plan,"pending");renderHome();await finishPlan(plan);navigate("#teacher="+plan.key)}catch(e){toastMsg("建立課堂未完成："+e.message+"。可從最近課堂重試，不覆寫既有資料。")}finally{busy=false;if(role==="home")renderHome()}}
+function teacherError(s){roomError=s;renderTeacher()}
+async function recoverRoomIfNeeded(){if(role!=="teacher"||room||!connected||busy)return;const plan=roomList().find(r=>r.key===routeToken&&r.status==="pending");if(!plan)return;busy=true;const serial=routeSerial;renderTeacher();try{await finishPlan(plan)}catch(e){if(serial===routeSerial)teacherError("未完成的課堂："+e.message)}finally{busy=false;if(serial===routeSerial)renderTeacher()}}
+
+function attachTeacher(key,serial){roomError="";listen(refRoom(key),async snap=>{if(serial!==routeSerial)return;const value=snap.val();if(!value){const local=roomList().find(r=>r.key===key&&r.status==="pending");if(local){recoverRoomIfNeeded()}else if(!busy){teacherError("找不到課堂，或講師連結不正確。")}return}if(!validRoom(value,key)){teacherError("課堂資料格式不正確，未修改資料。");return}if(room&&room.key===key)return;room=value;roomError="";try{remember(value,"ready")}catch{};value.teams.forEach((t,i)=>listen(refGroup(t.id),s=>{if(serial!==routeSerial)return;const v=s.val();if(validGroup(v,t.id)&&v.team===t.team){groups[i]=v;groupErr[i]=""}else{groupErr[i]="資料不存在或格式異常";groups[i]=null}renderTeacher()},e=>{if(serial!==routeSerial)return;groupErr[i]="無法讀取："+e.message;renderTeacher()}));renderTeacher()},e=>{if(serial===routeSerial)teacherError("讀取課堂失敗："+e.message)})}
+function renderTeacher(){if(role!=="teacher")return;document.body.classList.toggle("projection",projection);const rankData=groups.filter(Boolean).map(g=>g.score);const total=groups.filter(Boolean).reduce((a,g)=>a+g.score,0);let html='<div class="wrap">'+topHtml();if(!room){app.innerHTML=html+'<div class="panel loading"><h2>'+(roomError?esc(roomError):busy?"正在恢復課堂…":"正在讀取講師看板…")+'</h2><button style="margin-top:18px" id="backhome">返回首頁</button>'+(!connected?'<div class="notice">目前無法連線。</div>':"")+'</div></div>';$("#backhome").onclick=()=>navigate("");return}html+='<div class="hero"><div><div class="eyebrow">講師即時看板</div><h1>'+esc(room.title)+'</h1><p class="sub">六組分數同步更新 · QR Code 只在專用列印頁中顯示</p></div><div class="controls"><button class="primary" id="qrbtn">▣ 列印各組 QR</button><button id="project">投影模式</button><button class="outline" id="copyTeacher">複製講師連結</button></div></div><div class="scoregrid">';for(let i=0;i<6;i++){let g=groups[i],r=g?1+rankData.filter(s=>s>g.score).length:null;html+='<article class="scorecard" style="--team:'+COLORS[i]+'"><div class="scorelabel"><span class="teamtag">第 '+(i+1)+' 組</span><span class="rank">'+(r===null?"等待同步":"第 "+r+" 名")+'</span></div><div class="big" id="teamScore'+(i+1)+'">'+fmt(g?.score)+'</div><div class="sub">'+(groupErr[i]?esc(groupErr[i]):g?(connected?"更新 "+timeLabel(g.updatedAt):"離線 · 上次同步 "+timeLabel(g.updatedAt)):"讀取中…")+'</div></article>'}html+='</div><div class="panel summary"><div><div class="sub">六組合計'+(groups.filter(Boolean).length<6?"（尚未完整）":"")+'</div><strong>'+fmt(total)+' 分</strong></div><div class="controls admin-only"><button class="outline" id="export">匯出紀錄 JSON</button><button class="outline" id="newroom">建立其他課堂</button><button class="outline" id="gateLogout">登出講師</button></div></div>'+(!connected?'<div class="notice">連線中斷，畫面為上次已取得的資料。</div>':"")+'<div class="sub admin-only" style="margin:16px 3px">建議每組指定一位計分員。講師連結是私人管理入口，請勿列印或轉發給學員。</div>'+footer()+'</div>'+(projection?'<button class="proj-exit" id="leaveproj">離開投影</button>':"");app.innerHTML=html;$("#qrbtn")?.addEventListener("click",showQr);$("#project")?.addEventListener("click",()=>{projection=true;renderTeacher()});$("#leaveproj")?.addEventListener("click",()=>{projection=false;renderTeacher()});$("#copyTeacher")?.addEventListener("click",copyTeacher);$("#export")?.addEventListener("click",exportData);$("#newroom")?.addEventListener("click",()=>navigate(""));$("#gateLogout")?.addEventListener("click",lockTeacher)}
+async function copyTeacher(){try{let base=baseUrl();if(!base)base=prompt("請輸入部署後的完整網址（HTTPS）","")||"";const u=urlFor("teacher",room.key,base);try{await navigator.clipboard.writeText(u);toastMsg("已複製私人講師連結")}catch{prompt("請複製私人講師連結",u)}}catch(e){toastMsg(e.message)}}
+function exportData(){if(!room||groups.some(g=>!g)){toastMsg("請等待六組全部同步後再匯出");return}const data={version:VERSION,exportedAt:new Date().toISOString(),title:room.title,createdAt:room.createdAt,teams:groups.map(g=>({team:g.team,score:g.score,rev:g.rev,events:events(g)}))};const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:"application/json"}));a.download="小組計分紀錄_"+new Date().toISOString().slice(0,10)+"_v"+VERSION+".json";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+function qrCanvas(value){const q=new EmbeddedQRCode(-1,0);q.addData(value);q.make();const m=q.getModuleCount(),scale=Math.max(4,Math.floor(1050/(m+8))),c=document.createElement("canvas");c.width=c.height=(m+8)*scale;const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.fillStyle="#000";for(let r=0;r<m;r++)for(let k=0;k<m;k++)if(q.isDark(r,k))x.fillRect((k+4)*scale,(r+4)*scale,scale,scale);c.setAttribute("aria-label","組別專屬 QR Code");return c}
+function closeQr(){modal.classList.add("hidden");modal.setAttribute("aria-hidden","true");modal.innerHTML="";printarea.innerHTML="";document.body.classList.remove("printing")}
+function showQr(){if(role!=="teacher"||!room)return;modal.classList.remove("hidden");modal.setAttribute("aria-hidden","false");modal.innerHTML='<div class="modalpanel"><div class="modalhead"><h2>各組專屬 QR Code 列印</h2><button id="closeqr">關閉</button></div><p class="sub" style="margin:10px 0">QR Code 只會出現在列印頁，不會出現在講師看板或此設定視窗。每張 A4 僅有一組，請分別發給六組。</p><label class="sub" for="publicurl">學員手機可開啟的公開網站網址</label><input id="publicurl" type="url" maxlength="300" value="'+esc(baseUrl())+'" placeholder="https://您的網站/計分器.html"><div id="qrmessage"></div><div class="qrpreview" id="qrpreview"></div><div class="controls"><button id="makeqr" class="outline">產生／更新 QR</button><button id="printqr" class="primary" disabled>列印六張 A4</button></div><p class="sub" style="margin-top:12px">不可使用 file://、localhost 或僅本電腦能開啟的網址。請先部署 HTML，再以手機掃描試用。</p></div>';$("#closeqr").onclick=closeQr;$("#makeqr").onclick=buildQr;$("#printqr").onclick=()=>{if(!qrBase)return;document.body.classList.add("printing");window.print()};buildQr()}
+function buildQr(){const v=$("#publicurl")?.value.trim();if(!v)return;const msg=$("#qrmessage"),prev=$("#qrpreview"),btn=$("#printqr");prev.innerHTML="";printarea.innerHTML="";qrBase="";btn.disabled=true;try{const u=new URL(v);if(!["http:","https:"].includes(u.protocol)||["localhost","127.0.0.1","::1","[::1]"].includes(u.hostname))throw Error("請使用學員手機可連線的部署網址。");u.hash="";qrBase=u.href;try{writeStore("clydeGroupScore.v1.publicUrl",qrBase)}catch{};for(const t of room.teams){const link=urlFor("group",t.id,qrBase),card=document.createElement("div");card.className="qrcard";card.innerHTML="<strong>第 "+t.team+" 組</strong><span>已準備列印</span>";prev.append(card);const sheet=document.createElement("section");sheet.className="print-sheet";sheet.innerHTML="<h2>"+esc(room.title)+"</h2><h1>第 "+t.team+" 組</h1>";sheet.append(qrCanvas(link));const text=document.createElement("p");text.textContent="請本組計分員使用手機相機掃描上方 QR Code。只操作本組分數，勿轉傳給其他組別。";sheet.append(text);const p=document.createElement("p");p.className="tiny";p.textContent="加分依講師指示 · 重新整理不會清除分數";sheet.append(p);printarea.append(sheet)}msg.innerHTML="";btn.disabled=false}catch(e){qrBase="";prev.innerHTML="";printarea.innerHTML="";msg.innerHTML='<div class="notice error">'+esc(e.message)+'</div>'}}
+window.addEventListener("afterprint",()=>document.body.classList.remove("printing"));
+function attachStudent(key,serial){listen(refGroup(key),s=>{if(serial!==routeSerial)return;loaded=true;const v=s.val();if(!validGroup(v,key)){me=null;groupError="找不到此組別，請確認您掃描的是講師發給本組的 QR Code。"}else{if(!me||v.rev>=me.rev)me=v;groupError="";const p=getPending();if(p&&v.events?.[p.id])clearPending(p.id)}renderStudent();resumePending()},e=>{if(serial!==routeSerial)return;loaded=true;groupError="無法讀取此組資料："+e.message;renderStudent()})}
+function getPending(){const p=readStore(PENDING_KEY+routeToken,null);return p&&p.group===routeToken&&tokenOK(p.id)&&["add","undo"].includes(p.kind)?p:null}
+function clearPending(id){const p=getPending();if(p?.id===id){try{localStorage.removeItem(PENDING_KEY+routeToken)}catch{}}}
+function renderStudent(){if(role!=="student")return;const customValue=$("#customval")?.value||"";const color=me?COLORS[me.team-1]:"#1769aa",p=getPending(),blocked=!me||!connected||working||!!p;const lock=blocked?"disabled":"";if(!me){app.innerHTML='<main class="student">'+topHtml()+'<div class="panel loading"><h2>'+esc(groupError||"正在讀取本組分數…")+'</h2><p class="sub" style="margin-top:10px">請保持網路連線，不要掃描其他組的 QR Code。</p></div></main>';return}const hist=events(me).slice(0,8),canUndo=!!lastUndoable(me);app.innerHTML='<main class="student" style="--team:'+color+'">'+topHtml()+'<section class="student-score"><div class="eyebrow">本組累計得分</div><h2 style="font-size:1.6rem;margin-top:5px">第 '+me.team+' 組</h2><p class="class-title">'+esc(me.title)+'</p><div class="big" id="myScore">'+fmt(me.score)+'</div><p style="opacity:.85">分</p></section>'+(!connected?'<div class="notice">連線中斷。無法加分，重新連線後會同步；目前顯示上次取得的分數。</div>':"")+(p?'<div class="notice" role="status">有一筆尚待確認的操作'+(p.kind==="add"?"（+"+fmt(p.delta)+" 分）":"（更正）")+'。請勿重複加分。'+(!working&&connected?'<button id="retry" style="margin:8px 0 0">重新確認</button>':"")+'</div>':"")+(pendingMessage?'<div class="notice">'+esc(pendingMessage)+'</div>':"")+'<div class="student-actions"><div class="quick-label">快速加分（依講師指示）</div><div class="quick-adds"><button data-add="100" '+lock+'>＋100</button><button data-add="200" '+lock+'>＋200</button><button data-add="300" '+lock+'>＋300</button><button data-add="500" '+lock+'>＋500</button><button data-add="1000" '+lock+'>＋1,000</button><button data-add="2000" '+lock+'>＋2,000</button></div><div class="custom"><input id="customval" inputmode="numeric" type="number" min="100" max="99900" step="100" placeholder="自訂加分（100 的倍數）" value="'+esc(customValue)+'" '+lock+'><button id="customadd" '+lock+'>加分</button></div><button class="outline" id="undo" '+(blocked||!canUndo?"disabled":"")+'>更正上一筆加分</button></div><section class="panel history"><h2>本組最近紀錄</h2>'+(!hist.length?'<p class="sub">尚無加分紀錄。</p>':hist.map(e=>'<div class="event"><div><strong class="'+(e.delta<0?"negative":"")+'">'+(e.delta>0?"+":"")+fmt(e.delta)+' 分</strong><div><time>'+timeLabel(e.at)+'</time> '+(e.kind==="undo"?'<span class="minipill">更正</span>':"")+'</div></div><span class="after">'+fmt(e.after)+'</span></div>').join(""))+'</section><div class="footer">上限 99,900 分 · 本組專用 · 重新整理不會清除分數</div></main>';app.querySelectorAll("[data-add]").forEach(b=>b.onclick=()=>add(+b.dataset.add));$("#customadd").onclick=()=>{const val=Number($("#customval").value);if(!isPos(val)){toastMsg("請輸入 100～99,900 的 100 倍數");return}add(val);$("#customval").value=""};$("#undo").onclick=()=>{const e=lastUndoable(me);if(e&&confirm("確定更正上一筆 +"+fmt(e.delta)+" 分？此操作會新增一筆更正紀錄。"))startAction({kind:"undo",target:e.id})};$("#retry")?.addEventListener("click",resumePending)}
+function add(n){if(!isPos(n)||!me)return;if(me.score+n>MAX){toastMsg("總分不得超過 "+fmt(MAX));return}startAction({kind:"add",delta:n})}
+function startAction(a){if(!connected||working||!me||getPending())return;const p={...a,id:uid(),group:routeToken,at:now()};try{writeStore(PENDING_KEY+routeToken,p)}catch{toastMsg("瀏覽器無法保存待確認操作。請使用一般模式開啟 QR 連結。");return}pendingMessage="";renderStudent();resumePending()}
+async function resumePending(){if(role!=="student"||!me||!connected||working)return;const p=getPending();if(!p)return;const serial=routeSerial,key=routeToken;working=true;renderStudent();let reject="";
+try{const result=await tx(refGroup(key),cur=>{reject="";if(!validGroup(cur,key)){reject="組別資料不存在或異常";return undefined}if(cur.events?.[p.id])return cur;let delta=0,target=null;if(p.kind==="add"){if(!isPos(p.delta)){reject="加分不合法";return undefined}delta=p.delta}else{const es=events(cur);target=es.find(e=>e.id===p.target&&e.kind==="add"&&isPos(e.delta));if(!target||es.some(e=>e.kind==="undo"&&e.target===p.target)){reject="該筆加分已更正或不存在";return undefined}delta=-target.delta}const next=cur.score+delta;if(!isScore(next)){reject="分數將超過範圍，請確認其他計分員是否已加分";return undefined}const rev=cur.rev+1,ev={kind:p.kind,delta,at:p.at,before:cur.score,after:next,rev,...(target?{target:p.target}:{})};return {...cur,score:next,rev,updatedAt:now(),events:{...(cur.events||{}),[p.id]:ev}}});if(serial!==routeSerial)return;const v=result.snapshot?.val();if(validGroup(v,key)&&v.events?.[p.id]){if(!me||v.rev>=me.rev)me=v;clearPending(p.id);pendingMessage="";toastMsg("已同步 "+(p.kind==="add"?"加分":"更正"))}else if(reject){clearPending(p.id);pendingMessage="未執行："+reject}else{pendingMessage="操作尚未確認，請重新確認；不會重複加分。"}}catch(e){if(serial===routeSerial)pendingMessage="尚未確認："+e.message+"。同一筆操作可安全重試。"}finally{if(serial===routeSerial){working=false;renderStudent()}}}
+const GATE_SALT_HEX="7e2003eb1e4b8755ab19ff92d2750940",GATE_DIGEST="0cd5e5df31f93c11bf86a10e97a13b795aeb2960dd5bf9d5c9544766cd9b374f",GATE_ITERATIONS=250000,GATE_SESSION_KEY="clydeGroupScore.v1.teacherSession",GATE_SESSION_MARK="e776398358cf1bae73a7557fa759c910";
+let gateMemory=false,gateBusy=false;
+function teacherUnlocked(){if(gateMemory)return true;try{return sessionStorage.getItem(GATE_SESSION_KEY)===GATE_SESSION_MARK}catch{return false}}
+async function checkTeacherPassword(password){if(!crypto.subtle)throw Error("密碼驗證需要 HTTPS 或支援安全環境的瀏覽器");const enc=new TextEncoder(),salt=Uint8Array.from(GATE_SALT_HEX.match(/../g),x=>parseInt(x,16));const key=await crypto.subtle.importKey("raw",enc.encode(password),"PBKDF2",false,["deriveBits"]);const bits=await crypto.subtle.deriveBits({name:"PBKDF2",hash:"SHA-256",salt,iterations:GATE_ITERATIONS},key,256);const hex=Array.from(new Uint8Array(bits),x=>x.toString(16).padStart(2,"0")).join("");let diff=0;for(let i=0;i<GATE_DIGEST.length;i++)diff|=hex.charCodeAt(i)^GATE_DIGEST.charCodeAt(i);return diff===0}
+function markTeacherUnlocked(){gateMemory=true;try{sessionStorage.setItem(GATE_SESSION_KEY,GATE_SESSION_MARK)}catch{}}
+function lockTeacher(){gateMemory=false;try{sessionStorage.removeItem(GATE_SESSION_KEY)}catch{}openRoute()}
+function renderGate(){if(role!=="locked")return;app.innerHTML='<div class="wrap"><section class="panel login-panel"><div class="brandmark" aria-hidden="true">🔒</div><div class="eyebrow">講師端 · CLASSROOM SCORE</div><h1>講師登入</h1><p class="sub">請輸入講師密碼，進入課堂管理及即時看板。</p><form id="gateform"><label for="gatepass">講師密碼</label><input type="password" id="gatepass" autocomplete="current-password" inputmode="numeric" maxlength="64" placeholder="請輸入密碼" required><button class="primary" id="gatebtn" type="submit">登入</button><div id="gateerror" aria-live="polite"></div></form><p class="sub">學員請掃描各組專屬 QR Code，不需要講師密碼。</p></section>'+footer()+'</div>';$("#gateform").onsubmit=async e=>{e.preventDefault();if(gateBusy)return;const serial=routeSerial;const input=$("#gatepass"),btn=$("#gatebtn"),msg=$("#gateerror");gateBusy=true;btn.disabled=true;btn.textContent="驗證中…";msg.textContent="";try{const ok=await checkTeacherPassword(input.value);if(serial!==routeSerial||role!=="locked")return;if(ok){markTeacherUnlocked();input.value="";openRoute();probe();return}input.value="";msg.innerHTML='<div class="notice error">密碼不正確，請重新輸入。</div>';input.focus()}catch(e){if(serial===routeSerial)msg.innerHTML='<div class="notice error">'+esc(e.message)+'</div>'}finally{gateBusy=false;if(serial===routeSerial&&role==="locked"){btn.disabled=false;btn.textContent="登入"}}}}
+
+function openRoute(){routeSerial++;cleanSubs();closeQr();document.body.classList.remove("projection");projection=false;role="home";routeToken=null;room=null;groups=Array(6).fill(null);groupErr=Array(6).fill("");me=null;loaded=false;working=false;roomError="";groupError="";pendingMessage="";const h=new URLSearchParams(location.hash.slice(1)),g=h.get("group"),t=h.get("teacher");if(g===null&&!teacherUnlocked()){role="locked";connected=false;renderGate();return}if(g!==null){role="student";routeToken=g;if(!tokenOK(g)){groupError="組別 QR 連結不正確。";renderStudent();return}if(!db){groupError=backendError;renderStudent();return}renderStudent();attachStudent(g,routeSerial)}else if(t!==null){role="teacher";routeToken=t;if(!tokenOK(t)){teacherError("講師連結不正確。");return}if(!db){teacherError(backendError);return}renderTeacher();attachTeacher(t,routeSerial)}else renderHome()}
+/* REST adapter: isolated capability paths + Firebase conditional writes. No SDK or external QR requests. */
+function safePath(path){if(typeof path!=="string"||!new RegExp("^"+ROOT+"/(?:groups|rooms)/[a-f0-9]{32}$").test(path))throw Error("資料路徑不合法");return path}
+function restUrl(path){return DATABASE_URL.replace(/\/$/,"")+"/"+safePath(path)+".json"}
+function snapshot(v){return{val:()=>v,exists:()=>v!==null}}
+async function request(path,opts={}){const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),10000);try{return await fetch(restUrl(path),{...opts,signal:controller.signal,cache:"no-store",referrerPolicy:"no-referrer"})}catch(e){throw Error(e.name==="AbortError"?"連線逾時":"無法連線至 Firebase")}finally{clearTimeout(timer)}}
+function httpError(r){return Error("Firebase HTTP "+r.status+((r.status===401||r.status===403)?"：請確認 classroomGroupScore_v1 節點讀寫權限":""))}
+async function restRead(path,wantETag=false){const r=await request(path,{headers:wantETag?{"X-Firebase-ETag":"true"}:{}});if(!r.ok)throw httpError(r);const value=await r.json(),etag=r.headers.get("ETag");if(wantETag&&!etag)throw Error("無法取得 Firebase ETag；為防止互相覆寫，已停止寫入");return {value,etag}}
+class RestRef{
+ constructor(path){this.path=safePath(path);this.pollers=new Map()}
+ async once(){return snapshot((await restRead(this.path)).value)}
+ on(type,cb,err){let active=true,running=false,prev=Symbol(),lastError="";const poll=async()=>{if(!active||running)return;running=true;try{const v=(await restRead(this.path)).value,k=JSON.stringify(v);if(active&&(k!==prev||lastError)){prev=k;lastError="";cb(snapshot(v))}}catch(e){if(active&&e.message!==lastError){lastError=e.message;err?.(e)}}finally{running=false}};const timer=setInterval(poll,this.path.includes("/rooms/")?3000:1000);this.pollers.set(cb,()=>{active=false;clearInterval(timer)});poll()}
+ off(type,cb){this.pollers.get(cb)?.();this.pollers.delete(cb)}
+ async transaction(fn){for(let attempt=0;attempt<12;attempt++){const cur=await restRead(this.path,true),next=fn(cur.value);if(next===undefined||JSON.stringify(next)===JSON.stringify(cur.value))return {committed:false,snapshot:snapshot(cur.value)};const r=await request(this.path,{method:"PUT",headers:{"Content-Type":"application/json","if-match":cur.etag},body:JSON.stringify(next)});if(r.status===412){await new Promise(res=>setTimeout(res,30+Math.random()*120));continue}if(!r.ok)throw httpError(r);return{committed:true,snapshot:snapshot(await r.json())}}throw Error("多人同時修改，請稍後重新確認同一筆操作")}
+}
+let probeBusy=false,probeKey=uid();
+async function probe(){if(probeBusy||role==="locked")return;probeBusy=true;let ok=false,msg="",s=routeSerial;try{const path=role==="teacher"&&tokenOK(routeToken)?ROOT+"/rooms/"+routeToken:ROOT+"/groups/"+(role==="student"&&tokenOK(routeToken)?routeToken:probeKey);await restRead(path);ok=true}catch(e){msg=e.message}finally{probeBusy=false}if(s!==routeSerial){setTimeout(probe,0);return}const changed=connected!==ok||backendError!==msg;backendError=msg;if(changed)setOnline(ok)}
+/* BOOT */
+db={ref:path=>new RestRef(path)};
+window.addEventListener("hashchange",()=>{openRoute();probe()});openRoute();probe();setInterval(probe,3000);
+</script>
+<!-- Third-party QR encoder redistribution license notices (source: npm qrcode-terminal/vendor/QRCode)
+MIT License (original QRCode JavaScript code)
+Copyright (c) 2009 Kazuhiko Arase
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+Apache License Version 2.0 (qrcode-terminal vendor/QRCode packaging): http://www.apache.org/licenses/LICENSE-2.0
+-->
+</body></html>
